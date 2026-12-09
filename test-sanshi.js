@@ -26,6 +26,14 @@ check('三傳＋遁干六親', () => assert.deepStrictEqual(b.sanChuan.map(c => 
 check('課體 涉害 度厄', () => { assert.strictEqual(b.method, '涉害'); assert.ok(b.keTi.includes('度厄')); });
 check('天地盤十二宮', () => assert.strictEqual(plateStr(b), '未/子常 申/丑玄 酉/寅陰 戌/卯后 亥/辰貴 子/巳蛇 丑/午朱 寅/未合 卯/申勾 辰/酉龍 巳/戌空 午/亥虎'));
 
+console.log('六壬 2026-12-09 15:03 丁巳日（返吟）');
+const c = LR.compute({ y: 2026, m: 12, d: 9, h: 15, mi: 3 }, { birthYear: 1976, gender: '女' });
+check('四課', () => assert.deepStrictEqual(c.siKe.map(k => k.down + k.up.zhi + k.up.jiangShort + (k.up.kong ? '空' : '')), ['丁丑陰空', '丑未勾', '巳亥貴', '亥巳空']));
+check('三傳', () => assert.deepStrictEqual(c.sanChuan.map(x => x.zhi + x.liuqin + x.dunGan + x.jiangShort), ['巳兄弟丁空', '亥官鬼癸貴', '巳兄弟丁空']));
+check('課體 返吟 元胎 勵德', () => { assert.strictEqual(c.keTi[0], '返吟'); ['元胎', '勵德'].forEach(t => assert.ok(c.keTi.includes(t), t)); });
+check('行年壬午上子天后', () => { assert.strictEqual(c.nian.xingNian, '壬午'); assert.strictEqual(c.nian.xingNianUp.zhi + c.nian.xingNianUp.jiangShort, '子后'); });
+check('12/9 14:03 不標勵德', () => assert.ok(!b.keTi.includes('勵德')));
+
 console.log('六壬 古典課例');
 const sc = (y, m, d, h) => { const r = LR.compute({ y, m, d, h }); return r.pillars.day + r.method + r.sanChuan.map(c => c.zhi).join(''); };
 check('伏吟 甲子日 寅巳申（自任）', () => assert.strictEqual(sc(2026, 8, 18, 12), '甲子伏吟寅巳申'));

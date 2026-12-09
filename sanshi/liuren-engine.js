@@ -214,7 +214,9 @@
     const nKe = ke4.filter(c => c.ke).length, nZei = ke4.filter(c => c.zei).length;
     if (nKe === 4) tags.push('絕嗣'); else if (nZei === 4) tags.push('無祿');
     else if (nKe === 3) tags.push('度厄'); else if (nZei === 3) tags.push('度厄');
-    if (guiDi === 3 || guiDi === 9) tags.push('勵德');
+    // 勵德（暫行，依 App 三課反推）：貴人臨卯酉，或貴人乘干上神、支上神
+    if (guiDi === 3 || guiDi === 9 || guiZhi === k1 || guiZhi === k3) tags.push('勵德');
+    if (sc.every(z => [2, 5, 8, 11].includes(z))) tags.push('元胎');
     if (buBei) tags.push('四課不備');
     if (kong.includes(chu)) notes.push('初傳空亡');
 
@@ -243,7 +245,7 @@
       gui: { zhi: ZHI[guiZhi], dayNight: isDay ? '晝' : '夜', direction: shun ? '順' : '逆', onDi: ZHI[guiDi] },
       siKe: ke4.map(c => ({ idx: c.idx, down: c.downLabel, up: node(c.up), relation: c.zei ? '下賊上' : c.ke ? '上克下' : '' })),
       sanChuan: [['初', chu], ['中', zhong], ['末', mo]].map(([p, z]) => Object.assign({ pos: p }, node(z))),
-      method, keTi: [method].concat(tags.filter(t => t !== method)), notes,
+      method, keTi: (fanyin ? ['返吟', method] : [method]).concat(tags.filter(t => t !== method && t !== '返吟')).filter((t, i, a) => a.indexOf(t) === i), notes,
       plate, nian
     };
   }
