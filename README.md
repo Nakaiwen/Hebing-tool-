@@ -1,3 +1,15 @@
+# Hebing-tool v0.9.44（2026-12-09）：新增「三式占」——六壬・奇門・太乙同時刻合盤
+
+新頁 `sanshi/index.html`（主頁分頁「三式占」）：輸入時刻、占事、類別、命主生年，同畫面排三盤，附交叉對照、15 日應期候選、JSON 匯出、Claude 合參判讀。
+
+- 六壬：新寫 `sanshi/liuren-engine.js`（月將加時、九宗門取傳、十二天將、遁干、六親、行年）。
+- 奇門：直接呼叫 `qimen/qimen-engine.js`，取占時所在時辰。
+- 太乙：`tools/build-taiyi-core.js` 從 my-taiyi-tool2 國運版 `tn_script.js` 抽出資料與演算（不改任何規則），產生 `sanshi/taiyi-core.js`，出月、日、時三盤。
+- Claude 判讀：自備 Anthropic API Key，只存在本機瀏覽器，直接呼叫 api.anthropic.com；沒有 Key 可「複製盤面與提示詞」貼到 Claude。
+- 驗證：新增 `test-sanshi.js`（六壬兩課對 Nakai 手機 App 盤面、太乙五張盤、奇門兩時辰），ALL PASS。sw.js 快取版本同步。細節見 `sanshi/README.md`。
+
+---
+
 # Hebing-tool v0.9.42（2026-11-21）：紫微四化表甲、辛、壬干化科改採占驗派
 
 延續 v0.9.41 的裁定（四化表由中州版改為占驗派），依范振木〈祿存、擎羊、陀羅及四化位置圖〉補齊其餘三干的化科：

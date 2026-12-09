@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三式合盤・六壬奇門太乙</title>
+<link rel="icon" type="image/png" href="../icons/icon-192.png">
+<style>
+  :root{
+    --paper:#f7f1e4; --ink:#283a2f; --moss:#516b55; --gold:#b99b62;
+    --muted:#7d7466; --line:#e3d9c3; --card:#fffdf6; --red:#a63a24;
+    --wood:#3f7d36; --fire:#b3402f; --earth:#7d5a44; --metal:#b0602f; --water:#365f78;
+    font-family:"Noto Serif TC","Songti TC","PMingLiU","Kaiti TC",serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);line-height:1.55;font-size:15px}
+  main{max-width:1180px;margin:0 auto;padding:18px 14px 64px}
+  h1{font-size:1.35rem;font-weight:600;margin:4px 0 14px;text-align:center;letter-spacing:.3em}
+  h1 small{display:block;font-size:.78rem;font-weight:400;color:var(--muted);letter-spacing:.15em;margin-top:2px}
+  h2{font-size:1.05rem;letter-spacing:.2em;margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  h2 small{font-size:12px;letter-spacing:0;color:var(--muted);font-weight:400}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end;margin-bottom:14px}
+  .form label{display:flex;flex-direction:column;font-size:12.5px;color:var(--muted);gap:3px}
+  .form .wide{grid-column:1/-1}
+  input,select,textarea{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:7px;padding:7px 9px;min-width:0}
+  textarea{resize:vertical;min-height:42px}
+  button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--moss);padding:8px 14px;letter-spacing:.1em}
+  button.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  button:hover{border-color:var(--gold)}
+  .btns{display:flex;gap:8px;flex-wrap:wrap}
+  .head{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13.5px;color:var(--muted);margin-bottom:10px}
+  .head b{color:var(--ink);font-weight:600}
+  .three{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:980px){.three{grid-template-columns:1.05fr 1fr 0.9fr}}
+  .tag{display:inline-block;font-size:12.5px;border-radius:999px;padding:1px 9px;border:1px solid var(--line);color:var(--muted);background:#fff;margin:2px 3px 2px 0}
+  .tag.k{border-color:var(--gold);color:#7a5c22}
+  .tag.bad{border-color:#d9b2a8;color:var(--red)}
+  .kong{color:var(--red)}
+  .e-木{color:var(--wood)} .e-火{color:var(--fire)} .e-土{color:var(--earth)} .e-金{color:var(--metal)} .e-水{color:var(--water)}
+
+  /* 六壬 */
+  .lr-top{display:grid;grid-template-columns:auto 1fr;gap:10px;margin-bottom:10px}
+  .sike{display:grid;grid-template-columns:repeat(4,40px);text-align:center;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .sike div{padding:3px 0;border-right:1px solid var(--line)}
+  .sike div:nth-child(4n){border-right:0}
+  .sike .jg{font-size:12px;color:var(--muted)}
+  .sike .up{font-size:22px}
+  .sike .dn{font-size:18px;color:var(--muted);border-top:1px dashed var(--line)}
+  .sike .rel{font-size:11px;color:var(--red);min-height:16px}
+  .chuan{border:1px solid var(--line);border-radius:8px;padding:4px 10px}
+  .chuan .row{display:grid;grid-template-columns:16px 16px 26px auto;gap:5px;align-items:baseline;padding:2px 0;white-space:nowrap}
+  .chuan .z{font-size:22px}
+  .chuan .pos{font-size:12px;color:var(--muted)}
+  .chuan .dg{font-size:13px;color:var(--muted)}
+  .chuan .meta{font-size:13px}
+  .plate{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+  .plate .c{border:1px solid var(--line);border-radius:6px;padding:3px 5px;background:#fff;min-height:56px;position:relative}
+  .plate .c .t{font-size:20px;line-height:1.1}
+  .plate .c .j{font-size:12px;color:var(--moss);position:absolute;top:3px;right:5px}
+  .plate .c .d{font-size:11.5px;color:var(--muted)}
+  .plate .c.hz{background:#f3ead4;border-color:var(--gold)}
+  .plate .mid{grid-column:2/4;grid-row:2/4;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:12.5px;color:var(--muted);text-align:center;border:1px dashed var(--line);border-radius:6px}
+
+  /* 奇門 */
+  .grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+  .pal{background:#fff;border:1px solid var(--line);border-radius:7px;padding:5px 7px;min-height:96px;position:relative}
+  .pal .nm{font-size:11px;color:var(--muted);display:flex;justify-content:space-between}
+  .pal .gan{font-size:21px;letter-spacing:.1em;line-height:1.2}
+  .pal .gan .d{color:var(--muted)}
+  .pal .gan .t2{font-size:13px;color:var(--muted)}
+  .pal .rows{font-size:12.5px;line-height:1.45}
+  .pal.ri{box-shadow:0 0 0 2px var(--gold) inset}
+  .pal.shi{box-shadow:0 0 0 2px var(--moss) inset}
+  .pal.ri.shi{box-shadow:0 0 0 2px var(--gold) inset,0 0 0 4px var(--moss) inset}
+  .pal .mk{font-size:11px;position:absolute;bottom:3px;right:6px}
+  .legend{font-size:12px;color:var(--muted);margin-top:6px}
+
+  /* 太乙 */
+  .ty{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:8px;background:#fff}
+  .ty .tt{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+  .ty .suan{font-size:20px;letter-spacing:.05em;margin:2px 0}
+  .ty .suan small{font-size:12px;color:var(--muted)}
+
+  table.x{width:100%;border-collapse:collapse;font-size:14px}
+  table.x th,table.x td{border-bottom:1px solid var(--line);padding:6px 6px;text-align:left;vertical-align:top}
+  table.x th{font-size:12.5px;color:var(--muted);font-weight:600;white-space:nowrap;width:5.5em}
+  .yq{display:flex;flex-wrap:wrap;gap:6px}
+  .yq span{border:1px solid var(--line);border-radius:8px;padding:3px 8px;font-size:13px;background:#fff}
+  .yq span b{color:var(--red);font-weight:600}
+  #ai-out{white-space:pre-wrap;font-size:15px;line-height:1.75;min-height:2em}
+  .note{font-size:12.5px;color:var(--muted)}
+  dialog{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);max-width:460px;width:92%}
+  dialog label{display:flex;flex-direction:column;gap:4px;font-size:13px;margin-bottom:10px}
+  section{margin-bottom:14px}
+</style>
+</head>
+<body>
+<main>
+  <h1>三式合盤<small>大六壬・奇門遁甲・太乙神數　同一時刻三盤對照</small></h1>
+
+  <section class="card">
+    <div class="form">
+      <label>占時（台灣時間）<input type="datetime-local" id="in-time"></label>
+      <label>占事類別
+        <select id="in-cat">
+          <option>一般</option><option>求財</option><option>房產</option><option>工作事業</option>
+          <option>合作談判</option><option>感情</option><option>考試文書</option><option>官司</option>
+          <option>疾病</option><option>出行</option><option>失物</option>
+        </select>
+      </label>
+      <label>命主生年（西元，可空）<input type="number" id="in-by" placeholder="例 1975" min="1900" max="2100"></label>
+      <label>命主性別<select id="in-sex"><option>男</option><option>女</option></select></label>
+      <label class="wide">占事（一句話）<textarea id="in-q" placeholder="例：今天來看屋的這組客戶會不會成交？"></textarea></label>
+      <div class="btns wide">
+        <button class="primary" id="btn-run">排盤</button>
+        <button id="btn-now">現在</button>
+        <button id="btn-prev">上一時辰</button>
+        <button id="btn-next">下一時辰</button>
+      </div>
+    </div>
+    <div class="head" id="pillars"></div>
+  </section>
+
+  <div class="three">
+    <section class="card" id="lr"></section>
+    <section class="card" id="qm"></section>
+    <section class="card" id="ty"></section>
+  </div>
+
+  <section class="card" id="cross"></section>
+
+  <section class="card">
+    <h2>Claude 合參判讀 <small id="ai-model"></small></h2>
+    <div class="btns" style="margin-bottom:10px">
+      <button class="primary" id="btn-ai">請 Claude 判讀</button>
+      <button id="btn-copy">複製盤面與提示詞</button>
+      <button id="btn-json">下載 JSON</button>
+      <button id="btn-set">AI 設定</button>
+    </div>
+    <div id="ai-out" class="note">排盤後按「請 Claude 判讀」。沒有 API Key 也可以按「複製盤面與提示詞」，貼到 Claude 對話裡。</div>
+  </section>
+
+  <p class="note">六壬：自寫引擎 liuren-engine（月將加時、九宗門取傳）；奇門：Hebing 奇門引擎（置閏・轉盤）；太乙：小六太乙國運版演算（月、日、時盤）。結構是查表算出來的，判讀是一套提問框架，不是保證。</p>
+</main>
+
+<dialog id="dlg">
+  <form method="dialog">
+    <h2>AI 設定</h2>
+    <label>Anthropic API Key<input id="set-key" type="password" placeholder="sk-ant-..." autocomplete="off"></label>
+    <label>模型
+      <select id="set-model">
+        <option value="claude-sonnet-5-5">Claude Sonnet 5.5（快、省）</option>
+        <option value="claude-opus-5-5">Claude Opus 5.5（深入）</option>
+        <option value="claude-fable-5-2">Claude Fable 5.2</option>
+      </select>
+    </label>
+    <p class="note">Key 只存在這台裝置的瀏覽器（localStorage），按判讀時直接送往 api.anthropic.com，不經任何中轉、不進 GitHub。</p>
+    <div class="btns"><button value="save" class="primary" id="set-save">儲存</button><button value="cancel">取消</button></div>
+  </form>
+</dialog>
+
+<script src="../solar-lunar.js"></script>
+<script src="../qimen/qimen-engine.js"></script>
+<script src="liuren-engine.js"></script>
+<script src="taiyi-core.js"></script>
+<script src="sanshi.js"></script>
+</body>
+</html>

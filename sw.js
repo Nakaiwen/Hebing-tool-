@@ -11,7 +11,7 @@
    - 字型（.ttf／.otf／.woff*）：只讀快取，第一次才下載，永不背景重抓。
    - CDN（jsdelivr、cdnjs）：先回快取，背景更新。
    ============================================================ */
-const VERSION = 'hebing-v0.9.43-pwa1';
+const VERSION = 'hebing-v0.9.44-pwa1';
 const CORE = VERSION + '-core';
 const RUNTIME = 'hebing-runtime-v1';
 
@@ -31,6 +31,10 @@ const CORE_ASSETS = [
   'icons/icon-maskable-512.png',
   'icons/apple-touch-icon.png',
   'qimen/index.html',
+  'sanshi/index.html',
+  'sanshi/sanshi.js',
+  'sanshi/liuren-engine.js',
+  'sanshi/taiyi-core.js',
   'qimen/interface.css',
   'qimen/interface.js',
   'qimen/pdf-export.js',
